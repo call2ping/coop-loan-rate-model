@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>ลดดอกเบี้ยเงินกู้ ต้องมีคนกู้เพิ่มเท่าไรจึงคุ้ม · สอ.บวท. 2569</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ground:        #eaeef2;
+    --surface:       #ffffff;
+    --surface-2:     #f4f7fa;
+    --surface-sunk:  #dfe6ed;
+    --ink:           #10202e;
+    --ink-2:         #46596b;
+    --ink-3:         #6d8093;
+    --line:          #cbd6e0;
+    --line-strong:   #9fb1c1;
+    --accent:        #2a78d6;
+    --accent-ink:    #1c5cab;
+    --accent-wash:   #e8f0fc;
+    --series-1:      #2a78d6;
+    --series-2:      #eb6834;
+    --pos:           #2a78d6;
+    --neg:           #e34948;
+    --good:          #0ca30c;
+    --warning:       #fab219;
+    --shadow:        0 1px 2px rgba(16, 32, 46, .07);
+    --font-ui: "Leelawadee UI", "Noto Sans Thai", "IBM Plex Sans Thai", "Sarabun", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "DejaVu Sans Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --ground:#0c141b; --surface:#141e28; --surface-2:#1a2732; --surface-sunk:#0a1118;
+      --ink:#e6edf3; --ink-2:#a8bccd; --ink-3:#7d93a6; --line:#26343f; --line-strong:#3d5364;
+      --accent:#3987e5; --accent-ink:#6da7ec; --accent-wash:#16273a;
+      --series-1:#3987e5; --series-2:#d95926; --pos:#3987e5; --neg:#e66767;
+      --good:#0ca30c; --warning:#fab219; --shadow:0 1px 2px rgba(0,0,0,.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground:#0c141b; --surface:#141e28; --surface-2:#1a2732; --surface-sunk:#0a1118;
+    --ink:#e6edf3; --ink-2:#a8bccd; --ink-3:#7d93a6; --line:#26343f; --line-strong:#3d5364;
+    --accent:#3987e5; --accent-ink:#6da7ec; --accent-wash:#16273a;
+    --series-1:#3987e5; --series-2:#d95926; --pos:#3987e5; --neg:#e66767;
+    --good:#0ca30c; --warning:#fab219; --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font-family: var(--font-ui); font-size: 15px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; }
+  button, input { font: inherit; color: inherit; }
+
+  .theme-toggle {
+    position: fixed; top: 14px; inset-inline-end: 14px; z-index: 50;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+    background: var(--surface); color: var(--ink-2); border: 1px solid var(--line-strong);
+    border-radius: 3px; padding: 6px 11px; cursor: pointer; box-shadow: var(--shadow);
+  }
+  .theme-toggle:hover { color: var(--ink); }
+  @media print { .theme-toggle { display: none; } }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 72px; display: flex; flex-direction: column; gap: 24px; }
+
+  .eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 0; }
+  h1 { font-size: clamp(23px, 3.3vw, 33px); line-height: 1.25; letter-spacing: -.01em; margin: 6px 0 0; text-wrap: balance; font-weight: 700; }
+  h2 { font-size: 18px; margin: 0; font-weight: 700; letter-spacing: -.005em; }
+  h3 { font-size: 13.5px; margin: 0; font-weight: 700; }
+  p { margin: 0; }
+  .lede { color: var(--ink-2); max-width: 70ch; margin-top: 10px; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+  header { border-bottom: 2px solid var(--line-strong); padding-bottom: 22px; }
+  .meta-strip { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3); letter-spacing: .04em; }
+  .meta-strip span b { color: var(--ink-2); font-weight: 600; }
+  .navlink { color: var(--accent-ink); text-decoration: none; border-bottom: 1px dotted var(--accent-ink); }
+  .navlink:hover { color: var(--accent); }
+
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--shadow); }
+  .panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+  .panel-body { padding: 16px; }
+  .hint { font-size: 12.5px; color: var(--ink-3); line-height: 1.5; }
+
+  /* readouts */
+  .readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .readout { background: var(--surface); padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+  .readout--wide { grid-column: span 2; }
+  @media (max-width: 720px) { .readout--wide { grid-column: span 1; } }
+  .readout .label { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--ink-3); }
+  .readout .value { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 29px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em; }
+  .readout .value .unit { font-size: 14px; font-weight: 400; color: var(--ink-3); margin-inline-start: 5px; letter-spacing: 0; }
+  .readout .sub { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+  .verdict-text { font-size: 14px; color: var(--ink); line-height: 1.55; }
+  .val-pos { color: var(--good); }
+  .val-neg { color: var(--neg); }
+
+  /* controls */
+  .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px 24px; }
+  .ctrl { display: flex; flex-direction: column; gap: 7px; }
+  .ctrl-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .ctrl-label { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .ctrl-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 13.5px; font-weight: 600; color: var(--accent-ink); background: var(--accent-wash); border: 1px solid var(--line); border-radius: 3px; padding: 1px 7px; white-space: nowrap; }
+  .ctrl-note { font-size: 11.5px; color: var(--ink-3); line-height: 1.45; }
+  .ctrl-group-head { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--ink-3); margin-top: 2px; }
+  .ctrl-group-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .ctrl-group-head.spaced { margin-top: 14px; }
+  .ctrl-group-head + .ctrl { margin-top: -4px; }
+
+  input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; background: transparent; margin: 0; cursor: pointer; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 4px; background: var(--surface-sunk); border: 1px solid var(--line); border-radius: 2px; }
+  input[type="range"]::-moz-range-track { height: 4px; background: var(--surface-sunk); border: 1px solid var(--line); border-radius: 2px; }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 15px; height: 15px; margin-top: -6.5px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--accent-ink); }
+  input[type="range"]::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--accent-ink); }
+  input[type="range"].primary::-webkit-slider-thumb { width: 18px; height: 18px; margin-top: -8px; }
+  input[type="range"].primary::-moz-range-thumb { width: 16px; height: 16px; }
+
+  .reset-btn { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; background: var(--surface); color: var(--ink-2); border: 1px solid var(--line-strong); border-radius: 3px; padding: 5px 11px; cursor: pointer; }
+  .reset-btn:hover { background: var(--surface-sunk); color: var(--ink); }
+
+  /* chart */
+  .chart-shell { position: relative; overflow-x: auto; }
+  svg.chart { display: block; width: 100%; min-width: 560px; height: auto; overflow: visible; }
+  svg.chart text { font-family: var(--font-ui); fill: var(--ink-2); }
+  svg.chart .grid { stroke: var(--line); stroke-width: 1; }
+  svg.chart .zero { stroke: var(--line-strong); stroke-width: 1.5; }
+  svg.chart .ax { font-family: var(--font-mono); font-size: 10.5px; fill: var(--ink-3); font-variant-numeric: tabular-nums; }
+  svg.chart .line { fill: none; stroke-width: 2.5; }
+  svg.chart .line.s1 { stroke: var(--series-1); }
+  svg.chart .line.s2 { stroke: var(--series-2); }
+  svg.chart .dot.s1 { fill: var(--series-1); }
+  svg.chart .dot.s2 { fill: var(--series-2); }
+  svg.chart .be { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 4 3; }
+  svg.chart .pick { stroke: var(--accent-ink); stroke-width: 1.5; }
+  svg.chart .nogo { fill: var(--neg); opacity: .06; }
+  svg.chart .hit { fill: transparent; }
+  svg.chart .lbl { font-size: 12px; fill: var(--ink); font-weight: 600; }
+  svg.chart .lbl-sm { font-size: 10.5px; fill: var(--ink-3); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0 16px 14px; }
+  .legend-item { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-2); }
+  .swatch { width: 11px; height: 11px; border-radius: 2px; flex: none; }
+
+  .tooltip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 3px; box-shadow: 0 4px 14px rgba(8,20,30,.18); padding: 8px 10px; font-size: 12.5px; line-height: 1.5; color: var(--ink); opacity: 0; transition: opacity .1s linear; z-index: 5; max-width: 260px; }
+  .tooltip.on { opacity: 1; }
+  .tooltip .tt-t { font-weight: 700; display: block; margin-bottom: 2px; }
+
+  /* table */
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px; }
+  th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: start; white-space: normal; min-width: 220px; }
+  thead th { font-family: var(--font-mono); font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); border-bottom: 1px solid var(--line-strong); font-weight: 600; background: var(--surface-2); }
+  tbody tr:hover { background: var(--surface-2); }
+  tbody th { font-weight: 500; color: var(--ink); }
+  td.fig { font-family: var(--font-mono); }
+  tr.total-row td, tr.total-row th { border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); font-weight: 700; background: var(--surface-2); }
+
+  .callout { border: 1px solid var(--line-strong); border-radius: 4px; background: var(--surface-2); padding: 14px 16px; display: flex; flex-direction: column; gap: 7px; }
+  .callout p { font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+
+  .note-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .note-block { display: flex; flex-direction: column; gap: 6px; }
+  .note-block p { font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+
+  footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 12px; color: var(--ink-3); line-height: 1.65; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-live="polite">โหมดมืด</button>
+
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">สหกรณ์ออมทรัพย์บริษัทวิทยุการบินแห่งประเทศไทย จำกัด · เครื่องมือคำนวณ</p>
+    <h1>เปิดโครงการสินเชื่อดอกเบี้ยต่ำ ต้องมีคนกู้เพิ่มเท่าไรจึงจะคุ้ม</h1>
+    <p class="lede">
+      จำลองแบบ “โครงการใหม่” — ลูกหนี้เดิมที่อัตรา 6.15% ส่วนใหญ่ไม่ย้ายมา สินเชื่อใหม่ที่อัตราต่ำกว่าจึงเป็นเงินก้อนใหม่
+      ที่ดึงมาจากพอร์ตลงทุน ตราบใดที่อัตราใหม่ยังสูงกว่าผลตอบแทนการลงทุน โครงการก็คุ้มตั้งแต่บาทแรก
+      ความเสี่ยงจริงอยู่ที่ <b>การย้ายมาของลูกหนี้เดิม (cannibalization)</b> — ทุกบาทที่ลูกหนี้ 6.15% รีไฟแนนซ์มา 5.50%
+      คือรายได้ที่หายไปเปล่า ๆ ตั้งสัดส่วนที่คาดว่าจะย้ายมาด้านล่าง แล้วดูว่าต้องมีเงินกู้ใหม่เท่าไรจึงชดเชยได้
+    </p>
+    <div class="meta-strip">
+      <span>สินเชื่อสมาชิกอ้างอิง <b>4,898.12 ลบ.</b> (31 ธ.ค. 2568)</span>
+      <span>หน่วย <b>ล้านบาท</b></span>
+    </div>
+  </header>
+
+  <section class="readouts" aria-live="polite" aria-label="ข้อสรุป">
+    <div class="readout">
+      <span class="label">ต้องมีเงินกู้ใหม่</span>
+      <span class="value" id="be-money">—</span>
+      <span class="sub">เกณฑ์หลังเฉลี่ยคืน คือเงินที่เหลือจริงให้ปันผล ทุนสำรอง และสวัสดิการ</span>
+    </div>
+    <div class="readout">
+      <span class="label">คิดเป็นผู้กู้ใหม่</span>
+      <span class="value" id="be-heads">—</span>
+      <span class="sub" id="be-heads-sub">—</span>
+    </div>
+    <div class="readout readout--wide">
+      <span class="label">ที่คุณเลือกไว้</span>
+      <p class="verdict-text" id="verdict">—</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>เลือกสมมติฐาน</h2>
+      <button class="reset-btn" id="reset" type="button">คืนค่าตั้งต้น</button>
+    </div>
+    <div class="panel-body">
+      <div class="controls">
+
+        <p class="ctrl-group-head">สถานะปัจจุบัน</p>
+
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label class="ctrl-label" for="base">จำนวนเงินกู้ปัจจุบัน</label>
+            <span class="ctrl-val" id="base-out">4,898 ลบ.</span>
+          </div>
+          <input class="primary" type="range" id="base" min="500" max="6500" step="1" value="4898">
+          <p class="ctrl-note">ยอดลูกหนี้เงินให้สมาชิกกู้คงค้างในปัจจุบัน (31 ธ.ค. 2568 = 4,898 ลบ.) เป็นฐานที่ลูกหนี้เดิมอาจรีไฟแนนซ์เข้าโครงการใหม่</p>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label class="ctrl-label" for="rCur">อัตราดอกเบี้ยปัจจุบัน</label>
+            <span class="ctrl-val" id="rCur-out">6.15%</span>
+          </div>
+          <input class="primary" type="range" id="rCur" min="3.5" max="7" step="0.05" value="6.15">
+          <p class="ctrl-note">ถัวเฉลี่ยทั้งพอร์ต 5.43% · หน้าบัตรเงินกู้สามัญ 6.15% · เคหะ/รถยนต์ 5.95% ถ้าจะจำลองเฉพาะผลิตภัณฑ์เดียว ให้ตั้งอัตรานี้ตามหน้าบัตร แล้วปรับ “จำนวนเงินกู้ปัจจุบัน” ด้านบนเป็นยอดของผลิตภัณฑ์นั้น</p>
+        </div>
+
+        <p class="ctrl-group-head spaced">โครงการใหม่</p>
+
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label class="ctrl-label" for="rNew">อัตราดอกเบี้ยที่จะปรับเป็น</label>
+            <span class="ctrl-val" id="rNew-out">5.50%</span>
+          </div>
+          <input class="primary" type="range" id="rNew" min="3" max="6.5" step="0.05" value="5.50">
+          <p class="ctrl-note">ใช้กับพอร์ตเดิมทั้งก้อนและสินเชื่อใหม่ ยิ่งลดลึก ยิ่งต้องการคนกู้เพิ่มมากขึ้นแบบทวีคูณ</p>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label class="ctrl-label" for="dL">เงินที่คาดว่าสมาชิกจะมากู้เพิ่ม</label>
+            <span class="ctrl-val" id="dL-out">500 ลบ.</span>
+          </div>
+          <input class="primary" type="range" id="dL" min="0" max="4000" step="50" value="500">
+          <p class="ctrl-note">เงินก้อนใหม่ที่เข้าโครงการ (คนที่ไม่เคยกู้ หรือกู้เพิ่มจากวงเงินเดิม) ไม่นับส่วนที่ย้ายมาจากพอร์ตเดิม</p>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label class="ctrl-label" for="switch">ลูกหนี้เดิมที่ย้ายมาโครงการใหม่</label>
+            <span class="ctrl-val" id="switch-out">20%</span>
+          </div>
+          <input class="primary" type="range" id="switch" min="0" max="100" step="5" value="20">
+          <p class="ctrl-note">สัดส่วนของพอร์ตเดิมที่รีไฟแนนซ์ลงมาอัตราใหม่ (cannibalization) ที่ 0% = โครงการใหม่ล้วน คุ้มตั้งแต่บาทแรก · ที่ 100% = เท่ากับปรับลดทั้งพอร์ต</p>
+        </div>
+
+        <p class="ctrl-group-head spaced">สมมติฐานประกอบ</p>
+
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label class="ctrl-label" for="rInv">ผลตอบแทนเงินลงทุนที่ต้องเสียไป</label>
+            <span class="ctrl-val" id="rInv-out">4.18%</span>
+          </div>
+          <input type="range" id="rInv" min="3" max="5.5" step="0.01" value="4.18">
+          <p class="ctrl-note">เงินที่เอามาปล่อยกู้ต้องดึงออกจากพอร์ตลงทุน จึงเสียผลตอบแทนส่วนนี้ ปี 2569 ประมาณ 4.18% ต่อปี</p>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label class="ctrl-label" for="ticket">ยอดกู้เฉลี่ยต่อราย</label>
+            <span class="ctrl-val" id="ticket-out">1.50 ลบ.</span>
+          </div>
+          <input type="range" id="ticket" min="0.25" max="5" step="0.25" value="1.5">
+          <p class="ctrl-note">ใช้แปลงล้านบาทเป็นจำนวนคน สินเชื่อสามัญมักต่ำกว่านี้ เคหะ/รถยนต์สูงกว่า</p>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label class="ctrl-label" for="refund">อัตราเฉลี่ยคืน</label>
+            <span class="ctrl-val" id="refund-out">10%</span>
+          </div>
+          <input type="range" id="refund" min="0" max="20" step="1" value="10">
+          <p class="ctrl-note">ของดอกเบี้ยเงินกู้ที่สมาชิกจ่าย ฐานตั้งไว้ 10% (ปี 2567 = 10% · ปี 2568 = 16% เป็นปีสูงผิดปกติ)</p>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-top">
+            <label class="ctrl-label" for="cost">ต้นทุนส่วนเพิ่มของสินเชื่อใหม่</label>
+            <span class="ctrl-val" id="cost-out">0.30%</span>
+          </div>
+          <input type="range" id="cost" min="0" max="1" step="0.05" value="0.3">
+          <p class="ctrl-note">ค่าเผื่อหนี้สงสัยจะสูญ เจ้าหน้าที่ ค่าประเมินหลักทรัพย์ ค่าจดจำนอง คิดจากยอดสินเชื่อใหม่</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>กำไรที่เปลี่ยนไป ตามจำนวนสินเชื่อที่ดึงกลับได้</h2>
+      <span class="hint">เส้นตัดศูนย์คือจุดคุ้มทุน · เส้นน้ำเงินคือจุดที่คุณเลือกไว้</span>
+    </div>
+    <div class="chart-shell panel-body">
+      <svg class="chart" id="chart" viewBox="0 0 720 380" role="img"
+           aria-label="กราฟกำไรที่เปลี่ยนไปเทียบกับจำนวนสินเชื่อที่ดึงกลับ"></svg>
+      <div class="tooltip" id="tip"></div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch" style="background:var(--series-2)"></span>กำไรหลังหักเฉลี่ยคืน (เกณฑ์หลัก)</span>
+      <span class="legend-item"><span class="swatch" style="background:var(--series-1)"></span>กำไรสุทธิ (ก่อนเฉลี่ยคืน)</span>
+      <span class="legend-item"><span class="swatch" style="background:var(--neg);opacity:.5"></span>โซนที่ยังไม่คุ้ม</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>กำไรก้อนนี้มาจากไหน</h2>
+      <span class="hint" id="decomp-label">—</span>
+    </div>
+    <div class="table-scroll">
+      <table id="table-decomp"><tbody id="tbody-decomp"></tbody></table>
+    </div>
+    <div class="panel-body">
+      <div class="callout">
+        <h3>อ่านส่วนต่างต่อบาท</h3>
+        <p id="margin-note">—</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>ข้อควรระวัง</h2></div>
+    <div class="panel-body">
+      <div class="note-grid">
+        <div class="note-block">
+          <h3>หัวใจอยู่ที่สัดส่วนการย้ายมา</h3>
+          <p>ยิ่งลูกหนี้เดิมย้ายมาโครงการใหม่มาก ยิ่งต้องการเงินกู้ใหม่มากขึ้นเพื่อชดเชย ตัวเลขนี้ยังไม่มีข้อมูลจริง ควรออกแบบเงื่อนไขโครงการให้จำกัดการย้ายมา (เช่น เฉพาะสมาชิกใหม่ หรือวงเงินส่วนเพิ่ม) และลองเลื่อนสไลเดอร์ขึ้นไปถึง 50–100% เพื่อดูกรณีเลวร้ายก่อนตัดสินใจ</p>
+        </div>
+        <div class="note-block">
+          <h3>เงินกู้ใหม่ต้องเป็นเงินก้อนใหม่จริง</h3>
+          <p>ช่อง “เงินกู้ใหม่” ต้องเป็นยอดคงค้างที่เพิ่มขึ้นสุทธิ ถ้าจริง ๆ เป็นลูกหนี้เดิมย้ายวงเงิน ให้ไปนับรวมในช่อง “ลูกหนี้เดิมที่ย้ายมา” แทน มิฉะนั้นจะประเมินกำไรสูงเกินจริง</p>
+        </div>
+        <div class="note-block">
+          <h3>นี่คือภาพเต็มปี</h3>
+          <p>สมมติว่าอัตราใหม่มีผลกับทั้งพอร์ตทันที และสินเชื่อใหม่อยู่ครบทั้งปี ในปีแรกจริงผลของการลดบนพอร์ตเดิมเกิดทันที แต่สินเชื่อใหม่ทยอยเข้า ปีแรกจึงแย่กว่าที่เห็นเสมอ</p>
+        </div>
+        <div class="note-block">
+          <h3>ยอดกู้เฉลี่ยต่อรายคือตัวแปรที่อ่อนที่สุด</h3>
+          <p>รายงานประจำปีเปิดเผยแต่ยอดเงินรวม ไม่เคยเปิดเผยจำนวนผู้กู้ ตัวเลข “คน” ทั้งหมดจึงขึ้นกับยอดกู้เฉลี่ยที่ตั้งเอง ควรขอตัวเลขจริงจากฝ่ายจัดการก่อนใช้ตัดสินใจ</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>ที่มาของตัวเลขฐาน — ยอดสินเชื่อสมาชิก อัตราดอกเบี้ยเงินกู้ อัตราเฉลี่ยคืน และผลตอบแทนการลงทุน จากรายงานแบบ 56-1 One Report ประจำปี 2568 และรายการย่อแสดงสินทรัพย์และหนี้สิน ณ 31 พ.ค. 2569</p>
+    <p style="margin-top:8px;">เอกสารประกอบการพิจารณาภายใน ไม่ใช่มติหรือประกาศของสหกรณ์ ตัวเลขทั้งหมดเป็นการจำลองภายใต้สมมติฐานที่ผู้ใช้กำหนดเอง</p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const B = { L0: 4898.12 };   // ยอดสินเชื่อสมาชิกคงค้าง 31 ธ.ค. 2568
+
+  const S = {
+    rCur: 6.15, rNew: 5.50, dL: 500, switch: 20,
+    base: 4898, rInv: 4.18, ticket: 1.5, refund: 10, cost: 0.30
+  };
+  const DEFAULTS = Object.assign({}, S);
+
+  const $ = id => document.getElementById(id);
+  const nf = (n, d) => n.toLocaleString("th-TH", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const money0 = n => nf(n, 0);
+  const money2 = n => nf(n, 2);
+  const sgn = (n, d) => (n > 0 ? "+" : n < 0 ? "−" : "±") + nf(Math.abs(n), d === undefined ? 2 : d);
+  const BIG = 60000;   // เกินกว่านี้ถือว่าแทบเป็นไปไม่ได้
+
+  /* ---- เครื่องคำนวณ: คืนค่าการเปลี่ยนแปลงเทียบกับสถานะปัจจุบัน ----
+     โมเดลโครงการใหม่: ลูกหนี้เดิมอยู่ที่ rCur ยกเว้นส่วนที่ย้ายมา (s) ลงมา rNew
+     สินเชื่อใหม่ (dL) อยู่ที่ rNew ดึงเงินจากพอร์ตลงทุน */
+  function calc(dL) {
+    const rCur = S.rCur / 100, rNew = S.rNew / 100, rInv = S.rInv / 100;
+    const cost = S.cost / 100, k = S.refund / 100;
+    const reprice = S.base * (S.switch / 100);         // ยอดลูกหนี้เดิมที่ย้ายมา
+
+    const dCannib = -reprice * (rCur - rNew);          // เสียรายได้จากลูกหนี้เดิมที่ย้าย
+    const dNewInt = dL * rNew;                          // ดอกเบี้ยจากสินเชื่อใหม่
+    const dInt    = dCannib + dNewInt;                 // ดอกเบี้ยรับที่เปลี่ยนรวม
+    const dInv    = -dL * rInv;                         // รายได้ลงทุนที่เสียไป (เฉพาะเงินก้อนใหม่)
+    const dCost   = -dL * cost;                         // ต้นทุนสินเชื่อใหม่
+    const dProfit = dInt + dInv + dCost;               // กำไรสุทธิที่เปลี่ยน
+    const dRefund = -k * dInt;                          // เฉลี่ยคืนที่เปลี่ยน (โตตามดอกเบี้ย)
+    const dAfter  = dProfit + dRefund;                 // หลังหักเฉลี่ยคืน
+    return { dL, reprice, dCannib, dNewInt, dInt, dInv, dCost, dProfit, dRefund, dAfter };
+  }
+
+  /* ---- จุดคุ้มทุน: เงินกู้ใหม่ที่ต้องได้เพื่อชดเชยการย้ายมาของลูกหนี้เดิม ---- */
+  function breakeven(after) {
+    const k = after ? S.refund / 100 : 0;
+    const reprice = S.base * (S.switch / 100);
+    const num = (1 - k) * reprice * (S.rCur - S.rNew) / 100;           // การเสียรายได้ที่ต้องชดเชย
+    const den = ((1 - k) * S.rNew - S.rInv - S.cost) / 100;            // ส่วนต่างต่อบาทของสินเชื่อใหม่
+    if (num <= 0) return 0;                                            // ไม่มีการย้ายมา/ไม่ได้ลด = คุ้มตั้งแต่บาทแรก
+    if (den <= 0) return null;                                         // อัตราใหม่ต่ำกว่าต้นทุน = ไม่มีทางคุ้ม
+    return num / den;
+  }
+
+  const heads = v => (v === null ? null : v / S.ticket);
+
+  /* ---- readouts ---- */
+  function paintReadouts() {
+    const beA = breakeven(true);
+    const chosen = calc(S.dL);
+
+    // ต้องดึงสินเชื่อกลับ
+    if (beA === 0) {
+      $("be-money").innerHTML = '<span style="font-size:20px;color:var(--good)">คุ้มตั้งแต่บาทแรก</span>';
+    } else if (beA === null || beA > BIG) {
+      $("be-money").innerHTML = '<span style="font-size:20px;color:var(--neg)">แทบเป็นไปไม่ได้</span>';
+    } else {
+      $("be-money").innerHTML = money0(beA) + '<span class="unit">ลบ.</span>';
+    }
+
+    // จำนวนคน
+    const nA = heads(beA);
+    if (beA === 0) {
+      $("be-heads").innerHTML = '<span style="font-size:20px;color:var(--good)">ไม่ต้องเพิ่ม</span>';
+      $("be-heads-sub").textContent = S.switch <= 0
+        ? "ไม่มีลูกหนี้เดิมย้ายมา สินเชื่อใหม่ทุกบาทเพิ่มกำไร"
+        : "ที่อัตรานี้กำไรหลังเฉลี่ยคืนไม่ต่ำกว่าเดิม ตั้งแต่ยังไม่ต้องมีเงินกู้ใหม่";
+    } else if (nA === null || nA > BIG / S.ticket) {
+      $("be-heads").innerHTML = '<span style="font-size:20px;color:var(--neg)">—</span>';
+      $("be-heads-sub").textContent = "ส่วนต่างหลังเฉลี่ยคืนต่อบาทแทบเป็นศูนย์หรือติดลบ จำนวนคนจึงไม่ช่วย ต้องลดการลดดอกเบี้ยลง";
+    } else {
+      $("be-heads").innerHTML = money0(nA) + '<span class="unit">ราย</span>';
+      $("be-heads-sub").textContent = "ที่ยอดกู้เฉลี่ยรายละ " + money2(S.ticket) + " ลบ. เทียบสมาชิกสามัญ 3,919 คน = " +
+        nf(nA / 3919 * 100, 0) + "%";
+    }
+
+    // verdict สำหรับที่เลือกไว้
+    const nChosen = heads(S.dL);
+    let msg;
+    if (S.rNew >= S.rCur) {
+      msg = "คุณเลือก “ปรับขึ้น/คงอัตรา” ไม่ใช่การลด ที่ " + money2(S.rNew) + "% กำไรหลังเฉลี่ยคืนเปลี่ยน " +
+        wrapVal(chosen.dAfter) + " ลบ. จากเงินกู้ใหม่ " + money0(S.dL) + " ลบ.";
+    } else if (beA === 0) {
+      msg = "คุ้มตั้งแต่บาทแรก — ไม่มีลูกหนี้เดิมย้ายมา (0%) จึงไม่มีรายได้ที่ต้องชดเชย เงินกู้ใหม่ทุกบาทที่ " +
+        money2(S.rNew) + "% สูงกว่าผลตอบแทนลงทุน " + money2(S.rInv) + "% ที่คาดไว้ " + money0(S.dL) + " ลบ. เพิ่มกำไรหลังเฉลี่ยคืน " +
+        wrapVal(chosen.dAfter) + " ลบ.";
+    } else if (beA === null || beA > BIG) {
+      msg = "ที่ลดเหลือ " + money2(S.rNew) + "% การเลือกจำนวนคนไม่ช่วย เพราะเงินกู้ใหม่แต่ละบาทให้ผลตอบแทนไม่พอชดเชยสิ่งที่เสียไป — " +
+        "ที่ " + money0(S.dL) + " ลบ. กำไรหลังเฉลี่ยคืนยัง " + wrapVal(chosen.dAfter) + " ลบ.";
+    } else if (S.dL >= beA) {
+      msg = "คุ้มแล้ว — เงินกู้ใหม่ที่คาดไว้ " + money0(S.dL) + " ลบ. (~" + money0(nChosen) + " ราย) มากกว่าจุดคุ้มทุน " +
+        money0(beA) + " ลบ. ที่ต้องชดเชยการย้ายมาของลูกหนี้เดิม " + money0(chosen.reprice) + " ลบ. กำไรหลังเฉลี่ยคืนเปลี่ยน " +
+        wrapVal(chosen.dAfter) + " ลบ.";
+    } else {
+      const gap = beA - S.dL;
+      msg = "ยังไม่คุ้ม — เงินกู้ใหม่ที่คาดไว้ " + money0(S.dL) + " ลบ. (~" + money0(nChosen) + " ราย) ยังขาดอีก " +
+        money0(gap) + " ลบ. (~" + money0(heads(gap)) + " ราย) จึงจะชดเชยการย้ายมาของลูกหนี้เดิม " + money0(chosen.reprice) +
+        " ลบ. ได้ กำไรหลังเฉลี่ยคืนตอนนี้ " + wrapVal(chosen.dAfter) + " ลบ.";
+    }
+    $("verdict").innerHTML = msg;
+  }
+
+  function wrapVal(v) {
+    const cls = v > 0.005 ? "val-pos" : v < -0.005 ? "val-neg" : "";
+    return '<span class="' + cls + '">' + sgn(v) + '</span>';
+  }
+
+  /* ---- กราฟ ---- */
+  function paintChart() {
+    const svg = $("chart"), tip = $("tip");
+    const W = 720, H = 380, ml = 78, mr = 96, mt = 20, mb = 42;
+    const plotW = W - ml - mr, plotH = H - mt - mb;
+
+    const beG = breakeven(false), beA = breakeven(true);
+    const beGf = (beG !== null && beG < BIG) ? beG : null;
+    const beAf = (beA !== null && beA < BIG) ? beA : null;
+
+    // ช่วงแกน x
+    let xMax = Math.max(S.dL * 1.35, 1000);
+    if (beGf) xMax = Math.max(xMax, beGf * 1.3);
+    if (beAf) xMax = Math.max(xMax, beAf * 1.15);
+    xMax = Math.min(xMax, 12000);
+    xMax = Math.ceil(xMax / 250) * 250;
+
+    // ค่าที่ปลายทั้งสอง
+    const p0 = calc(0), pM = calc(xMax);
+    let yMin = Math.min(p0.dAfter, p0.dProfit, 0);
+    let yMax = Math.max(pM.dAfter, pM.dProfit, 0);
+    const pad = (yMax - yMin) * 0.12 || 5;
+    yMin -= pad; yMax += pad;
+
+    const sx = v => ml + (v / xMax) * plotW;
+    const sy = v => mt + plotH - ((v - yMin) / (yMax - yMin)) * plotH;
+
+    let out = "";
+
+    // โซนยังไม่คุ้ม (ซ้ายของจุดคุ้มทุนหลังเฉลี่ยคืน)
+    if (beAf && beAf > 0) {
+      const xb = Math.min(sx(beAf), ml + plotW);
+      out += '<rect class="nogo" x="' + ml + '" y="' + mt + '" width="' + (xb - ml).toFixed(1) + '" height="' + plotH + '"/>';
+    }
+
+    // กริดแนวนอน + แกน y
+    const yTicks = 5;
+    for (let i = 0; i <= yTicks; i++) {
+      const v = yMin + (yMax - yMin) * i / yTicks, y = sy(v);
+      out += '<line class="grid" x1="' + ml + '" y1="' + y.toFixed(1) + '" x2="' + (ml + plotW) + '" y2="' + y.toFixed(1) + '"/>';
+      out += '<text class="ax" x="' + (ml - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end">' + sgn(v, 0) + '</text>';
+    }
+    // เส้นศูนย์
+    const y0 = sy(0);
+    out += '<line class="zero" x1="' + ml + '" y1="' + y0.toFixed(1) + '" x2="' + (ml + plotW) + '" y2="' + y0.toFixed(1) + '"/>';
+    out += '<text class="ax" x="' + ml + '" y="' + (mt - 7) + '">กำไรที่เปลี่ยนไป (ลบ./ปี)</text>';
+
+    // แกน x
+    const xStep = xMax / 6;
+    for (let i = 0; i <= 6; i++) {
+      const v = xStep * i, x = sx(v);
+      out += '<line class="grid" x1="' + x.toFixed(1) + '" y1="' + (mt + plotH) + '" x2="' + x.toFixed(1) + '" y2="' + (mt + plotH + 5) + '"/>';
+      out += '<text class="ax" x="' + x.toFixed(1) + '" y="' + (mt + plotH + 20) + '" text-anchor="middle">' + money0(v) + '</text>';
+    }
+    out += '<text class="ax" x="' + (ml + plotW / 2) + '" y="' + (H - 6) + '" text-anchor="middle">เงินกู้ใหม่ที่เข้าโครงการ (ลบ.)</text>';
+
+    // เส้นกำไร (เชิงเส้น วาดจาก 0 ถึง xMax)
+    out += '<line class="line s1" x1="' + sx(0) + '" y1="' + sy(p0.dProfit).toFixed(1) + '" x2="' + sx(xMax) + '" y2="' + sy(pM.dProfit).toFixed(1) + '"/>';
+    out += '<line class="line s2" x1="' + sx(0) + '" y1="' + sy(p0.dAfter).toFixed(1) + '" x2="' + sx(xMax) + '" y2="' + sy(pM.dAfter).toFixed(1) + '"/>';
+
+    // จุดคุ้มทุน (เส้นประ)
+    function beMark(be, label) {
+      if (!be || be <= 0 || be > xMax) return;
+      const x = sx(be);
+      out += '<line class="be" x1="' + x.toFixed(1) + '" y1="' + mt + '" x2="' + x.toFixed(1) + '" y2="' + (mt + plotH) + '"/>';
+      out += '<circle class="dot s2" cx="' + x.toFixed(1) + '" cy="' + y0.toFixed(1) + '" r="3.5"/>';
+      out += '<text class="lbl-sm" x="' + (x + 5).toFixed(1) + '" y="' + (mt + 12) + '">คุ้มทุน ' + money0(be) + ' ลบ.</text>';
+    }
+    beMark(beAf, "หลังเฉลี่ยคืน");
+
+    // จุดที่เลือกไว้ (เส้นน้ำเงิน)
+    if (S.dL <= xMax) {
+      const x = sx(S.dL), c = calc(S.dL);
+      out += '<line class="pick" x1="' + x.toFixed(1) + '" y1="' + mt + '" x2="' + x.toFixed(1) + '" y2="' + (mt + plotH) + '"/>';
+      out += '<circle class="dot s2" cx="' + x.toFixed(1) + '" cy="' + sy(c.dAfter).toFixed(1) + '" r="4.5" stroke="var(--surface)" stroke-width="1.5"/>';
+      out += '<circle class="dot s1" cx="' + x.toFixed(1) + '" cy="' + sy(c.dProfit).toFixed(1) + '" r="4.5" stroke="var(--surface)" stroke-width="1.5"/>';
+      const anchor = x > ml + plotW * 0.7 ? "end" : "start";
+      const dx = anchor === "end" ? -6 : 6;
+      out += '<text class="lbl" x="' + (x + dx).toFixed(1) + '" y="' + (mt + plotH - 8) + '" text-anchor="' + anchor + '">ที่เลือก ' + money0(S.dL) + ' ลบ.</text>';
+    }
+
+    // พื้นที่รับเมาส์
+    for (let i = 0; i <= 60; i++) {
+      const v = xMax * i / 60, c = calc(v);
+      out += '<rect class="hit" x="' + (sx(v) - (plotW / 60 / 2)).toFixed(1) + '" y="' + mt + '" width="' + (plotW / 60).toFixed(1) + '" height="' + plotH + '" ' +
+             'data-t="เงินกู้ใหม่ ' + money0(v) + ' ลบ. (~' + money0(heads(v)) + ' ราย)" ' +
+             'data-v="กำไรหลังเฉลี่ยคืน ' + sgn(c.dAfter) + ' ลบ. · กำไรสุทธิ ' + sgn(c.dProfit) + ' ลบ."/>';
+    }
+
+    svg.innerHTML = out;
+    hookTip(svg, tip);
+  }
+
+  function hookTip(svg, tip) {
+    const shell = svg.closest(".chart-shell");
+    Array.prototype.forEach.call(svg.querySelectorAll("[data-t]"), function (el) {
+      el.addEventListener("mouseenter", function (e) {
+        tip.innerHTML = '<span class="tt-t">' + el.dataset.t + '</span>' + el.dataset.v;
+        tip.classList.add("on"); move(e);
+      });
+      el.addEventListener("mousemove", move);
+      el.addEventListener("mouseleave", function () { tip.classList.remove("on"); });
+      function move(e) {
+        const r = shell.getBoundingClientRect();
+        let x = e.clientX - r.left + shell.scrollLeft + 14;
+        const y = e.clientY - r.top + 14;
+        const limit = shell.scrollLeft + r.width;
+        if (x + 264 > limit) x = Math.max(shell.scrollLeft + 6, limit - 270);
+        tip.style.left = x + "px"; tip.style.top = y + "px";
+      }
+    });
+  }
+
+  /* ---- ตารางแยกองค์ประกอบ ---- */
+  function paintDecomp() {
+    const c = calc(S.dL);
+    $("decomp-label").textContent = "โครงการใหม่ที่ " + money2(S.rNew) + "% · เงินกู้ใหม่ " + money0(S.dL) +
+      " ลบ. · ลูกหนี้เดิมย้ายมา " + S.switch + "% (" + money0(c.reprice) + " ลบ.)";
+
+    const rows = [
+      { k: "เสียรายได้จากลูกหนี้เดิมที่ย้ายมา", v: c.dCannib, note: money0(c.reprice) + " ลบ. เคยจ่าย " + money2(S.rCur) + "% ลงมาเหลือ " + money2(S.rNew) + "% (cannibalization)" },
+      { k: "ดอกเบี้ยจากเงินกู้ใหม่", v: c.dNewInt, note: money0(S.dL) + " ลบ. ที่ " + money2(S.rNew) + "%" },
+      { k: "หัก รายได้ลงทุนที่เสียไป", v: c.dInv, note: "ขายสินทรัพย์ " + money0(S.dL) + " ลบ. มาปล่อยกู้ เสียผลตอบแทน " + money2(S.rInv) + "%" },
+      { k: "หัก ต้นทุนสินเชื่อใหม่", v: c.dCost, note: "ค่าเผื่อหนี้ + ดำเนินงาน " + money2(S.cost) + "% ของ " + money0(S.dL) + " ลบ." },
+      { k: "= กำไรสุทธิที่เปลี่ยนไป", v: c.dProfit, total: true },
+      { k: "บวก/หัก เฉลี่ยคืนที่เปลี่ยนไป", v: c.dRefund, note: "เฉลี่ยคืน " + S.refund + "% โตหรือหดตามดอกเบี้ยรับ" },
+      { k: "= กำไรหลังเฉลี่ยคืนที่เปลี่ยนไป", v: c.dAfter, total: true }
+    ];
+
+    $("tbody-decomp").innerHTML = rows.map(function (r) {
+      const cls = r.v > 0.005 ? "val-pos" : r.v < -0.005 ? "val-neg" : "";
+      return '<tr' + (r.total ? ' class="total-row"' : '') + '>' +
+        '<th scope="row">' + r.k + (r.note ? '<br><span class="hint">' + r.note + '</span>' : '') + '</th>' +
+        '<td class="fig ' + cls + '">' + sgn(r.v) + ' ลบ.</td></tr>';
+    }).join("");
+
+    // ส่วนต่างต่อบาท
+    const mG = (S.rNew - S.rInv - S.cost);
+    const mA = ((1 - S.refund / 100) * S.rNew - S.rInv - S.cost);
+    $("margin-note").textContent =
+      "สินเชื่อใหม่แต่ละบาทให้ส่วนต่าง " + money2(mG) + "% บนกำไรสุทธิ และเหลือเพียง " + money2(mA) +
+      "% หลังหักเฉลี่ยคืน" + (mA <= 0
+        ? " — ติดลบ แปลว่าอัตราใหม่ต่ำกว่าผลตอบแทนลงทุนบวกต้นทุน เงินกู้ใหม่จึงขาดทุนเอง ไม่ว่าจะได้คนมากแค่ไหน"
+        : " ยิ่งส่วนต่างนี้บาง ยิ่งต้องการเงินกู้ใหม่มากเพื่อชดเชยรายได้ที่เสียไปจากลูกหนี้เดิมที่ย้ายมา") + ".";
+  }
+
+  /* ---- วงจรหลัก ---- */
+  function render() {
+    $("rCur-out").textContent   = money2(S.rCur) + "%";
+    $("rNew-out").textContent   = money2(S.rNew) + "%";
+    $("dL-out").textContent     = money0(S.dL) + " ลบ.";
+    $("switch-out").textContent = S.switch + "%";
+    $("base-out").textContent   = money0(S.base) + " ลบ.";
+    $("rInv-out").textContent   = money2(S.rInv) + "%";
+    $("ticket-out").textContent = money2(S.ticket) + " ลบ.";
+    $("refund-out").textContent = S.refund + "%";
+    $("cost-out").textContent   = money2(S.cost) + "%";
+    paintReadouts();
+    paintChart();
+    paintDecomp();
+  }
+
+  [["rCur","rCur"],["rNew","rNew"],["dL","dL"],["switch","switch"],["base","base"],["rInv","rInv"],
+   ["ticket","ticket"],["refund","refund"],["cost","cost"]].forEach(function (pair) {
+    $(pair[0]).addEventListener("input", function (e) { S[pair[1]] = parseFloat(e.target.value); render(); });
+  });
+
+  $("reset").addEventListener("click", function () {
+    Object.assign(S, DEFAULTS);
+    Object.keys(DEFAULTS).forEach(function (k) { if ($(k)) $(k).value = DEFAULTS[k]; });
+    render();
+  });
+
+  window.addEventListener("resize", function () {
+    document.querySelectorAll(".tooltip").forEach(t => t.classList.remove("on"));
+  });
+
+  render();
+})();
+</script>
+
+<script>
+(function () {
+  var btn = document.getElementById("theme-toggle");
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem("coopBEtheme"); } catch (e) {}
+  if (saved) root.setAttribute("data-theme", saved);
+  function isDark() {
+    var t = root.getAttribute("data-theme");
+    if (t) return t === "dark";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function sync() { btn.textContent = isDark() ? "โหมดสว่าง" : "โหมดมืด"; }
+  btn.addEventListener("click", function () {
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("coopBEtheme", next); } catch (e) {}
+    sync();
+  });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", sync);
+  sync();
+})();
+</script>
+</body>
+</html>
